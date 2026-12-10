@@ -4,30 +4,38 @@ import { Reveal } from '../reveal'
 import { CaseSection } from './case-section'
 
 const stories = [
-  { title: 'Echo Assistant', intro: 'On-device intelligence that never leaves your phone.', details: [
-    { title: 'Natural memory search', text: 'Ask Echo where you left important belongings in plain language. Echo retrieves exact room and shelf placements instantly.' },
-    { title: 'Upcoming agenda & reminders', text: 'Ask what is coming up to get an instant snapshot of scheduled reminders, warranty expirations and subscription renewals.' },
+  { title: 'Home', intro: 'A clear overview of recent activity.', details: [
+    { title: 'Spending at a glance', text: 'The refreshed home screen brings a spending summary and recent receipts into view.' },
+    { title: 'Quick access', text: 'Keep common destinations close from the main screen.' },
   ] },
-  { title: 'Library', intro: 'Everything in its place.', details: [
-    { title: 'Everyday collections', text: 'Keep files, receipts, warranties, subscriptions and cards in named collections. Pin the ones you return to often.' },
-    { title: 'Temporary Click', text: 'Keep a photo for now in its own collection. Ephemeral drops give temporary photos a clear place alongside permanent records.' },
-    { title: 'Protected credentials', text: 'The Library secures passwords and personal ID cards with hardware keystore encryption, guarded behind biometric authentication.' },
+  { title: 'Library', intro: 'Collections for everyday details.', details: [
+    { title: 'Organized memories', text: 'Group saved details into named collections and find them again from one screen.' },
+    { title: 'A home for what matters', text: 'Keep the things you want to remember together in a dedicated library.' },
   ] },
-  { title: 'Home', intro: 'Your day, at a glance.', details: [
-    { title: 'Your Socials & quick links', text: 'Access your connected profiles, brand links and essential shortcuts right from the top carousel.' },
-    { title: 'Pinned vaults & Sticky Notes', text: 'Jump directly into your most-used collections, launch Temporary Click, or jot down thoughts on the sticky note pad.' },
+  { title: 'Reminders', intro: 'Keep a date from slipping by.', details: [
+    { title: 'Scheduled alerts', text: 'Save reminders for the tasks and events you want to revisit.' },
+    { title: 'A focused list', text: 'See upcoming reminders without searching through unrelated notes.' },
   ] },
-  { title: 'Timeline', intro: 'Your life, remembered.', details: [
-    { title: 'Weekly glance & activity', text: 'Track every saved note, memory and deletion across your days with an at-a-glance weekly activity breakdown.' },
-    { title: 'Chronological memory stream', text: 'Review past actions grouped by Today, Yesterday or earlier dates, with flexible filters to reconstruct your days.' },
+  { title: 'Google Drive Backup', intro: 'Keep a recoverable copy.', details: [
+    { title: 'Backup controls', text: 'Choose a backup action and review its status from a dedicated screen.' },
+    { title: 'More confidence', text: 'Make it easier to keep important saved information backed up.' },
   ] },
-  { title: 'Google Drive Backup', intro: 'A clear view of your backup.', details: [
-    { title: 'Status and control', text: 'See when the last backup completed and start another when you need it. Choose daily or weekly automatic backups and whether to use an unmetered network.' },
+  { title: 'Sticky Notes', intro: 'Capture a thought in the moment.', details: [
+    { title: 'Quick notes', text: 'Jot down a detail before it gets lost in the day.' },
+    { title: 'Easy to return to', text: 'Keep notes in a familiar place alongside other saved memories.' },
   ] },
-  { title: 'Privacy & Security', intro: '100% on-device. Zero telemetry.', details: [
-    { title: 'Hardware Keystore encryption', text: 'Sensitive records, logins, passwords and ID cards are secured with hardware-backed AES-256-GCM in the Android Keystore.' },
-    { title: 'Biometric shielding', text: 'Guarded behind fingerprint or face authentication with built-in screen shielding against screenshots and recents previews.' },
-    { title: 'Zero trackers & no cloud required', text: 'Zero analytics SDKs, zero ad networks, and no mandatory cloud accounts. All your notes and photos stay strictly local.' },
+  { title: 'Captures', intro: 'A place for the things you save.', details: [
+    { title: 'Saved images', text: 'Keep visual references together so they are easier to browse later.' },
+    { title: 'Browse at a glance', text: 'Scan saved captures from a dedicated visual collection.' },
+  ] },
+  { title: 'Documents', intro: 'Keep important files close.', details: [
+    { title: 'Document collection', text: 'Gather useful documents in one place for later reference.' },
+  ] },
+  { title: 'Commitments', intro: 'Remember the payments ahead.', details: [
+    { title: 'Upcoming amounts', text: 'Review upcoming commitments and their amounts in one list.' },
+  ] },
+  { title: 'Legacy Backup', intro: 'Bring an existing backup forward.', details: [
+    { title: 'Restore support', text: 'Keep a dedicated path for working with older Recall backups.' },
   ] },
 ]
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 import { site } from '@/lib/site'
 import { ContactForm } from './contact-form'
 import { Reveal } from './reveal'
@@ -9,6 +9,7 @@ const channels = [
   { label: 'GitHub', value: site.socials.github.replace('https://', ''), href: site.socials.github, icon: GitHubIcon },
   { label: 'LinkedIn', value: 'LinkedIn profile', href: site.socials.linkedin, icon: LinkedInIcon },
   { label: 'X / Twitter', value: site.socials.x.replace('https://', ''), href: site.socials.x, icon: XIcon },
+  { label: 'Discord', value: 'Join my Discord community', href: site.socials.discord, icon: MessageCircle },
 ]
 
 export function ContactSection() {

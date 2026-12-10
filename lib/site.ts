@@ -8,6 +8,7 @@ export const site = {
     github: 'https://github.com/SeNsXD',
     linkedin: 'https://www.linkedin.com/in/rishabh-kumar-538879276/',
     x: 'https://x.com/rixh4bh',
+    discord: 'https://discord.gg/D6EySYXmFE',
   },
 }
 

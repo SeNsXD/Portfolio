@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Download } from 'lucide-react'
+import { ArrowUpRight, Download, ExternalLink } from 'lucide-react'
 import type { Project } from '@/lib/projects'
 import { cn } from '@/lib/utils'
 import { LinkButton } from './link-button'
@@ -10,6 +10,8 @@ import { Tag, TagList } from './tag'
 
 export function ProjectCard({ project, reverse }: { project: Project; reverse?: boolean }) {
   const titleId = `project-${project.slug}-title`
+  const downloadUrl = project.downloadUrl ?? project.apkUrl
+  const downloadLabel = project.apkUrl ? 'Download APK' : 'Download'
   return (
     <article
       aria-labelledby={titleId}
@@ -37,7 +39,7 @@ export function ProjectCard({ project, reverse }: { project: Project; reverse?: 
                 alt={`${project.name} app icon`}
                 width={52}
                 height={52}
-                className="size-12 rounded-[22%] border border-white/10 object-cover shadow-[0_10px_30px_-12px_var(--project-accent)] sm:size-[52px]"
+                className="size-12 rounded-[22%] border border-white/10 object-contain p-1 shadow-[0_10px_30px_-12px_var(--project-accent)] sm:size-[52px]"
                 style={{ ['--project-accent' as string]: project.accent }}
               />
             )}
@@ -73,16 +75,16 @@ export function ProjectCard({ project, reverse }: { project: Project; reverse?: 
               View Project
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </LinkButton>
-            {project.apkUrl && (
+            {downloadUrl && (
               <LinkButton
-                href={project.apkUrl}
+                href={downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
-                aria-label={`Download ${project.name} APK`}
+                aria-label={`${downloadLabel} for ${project.name}`}
               >
                 <Download className="size-4" aria-hidden="true" />
-                Download APK
+                {downloadLabel}
               </LinkButton>
             )}
             {project.githubUrl && (
@@ -95,6 +97,18 @@ export function ProjectCard({ project, reverse }: { project: Project; reverse?: 
               >
                 <GitHubIcon className="size-4" />
                 GitHub
+              </LinkButton>
+            )}
+            {project.storeUrl && (
+              <LinkButton
+                href={project.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                aria-label={`${project.name} on the Microsoft Store`}
+              >
+                <ExternalLink className="size-4" aria-hidden="true" />
+                Microsoft Store
               </LinkButton>
             )}
           </div>

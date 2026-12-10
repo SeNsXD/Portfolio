@@ -34,6 +34,9 @@ export function AboutSection() {
             <p>
               Alongside development, I have experience in digital marketing, product management, research and business.
             </p>
+            <p>
+              I build my independent apps under <span className="text-foreground">xdNOT-Labs</span>, where product ideas become tools people can use every day.
+            </p>
           </Reveal>
           <Reveal delay={180}>
             <ul className="mt-10 flex flex-wrap gap-2" aria-label="Focus areas">

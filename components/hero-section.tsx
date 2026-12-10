@@ -29,6 +29,12 @@ export function HeroSection() {
           </p>
         </Reveal>
 
+        <Reveal delay={200}>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Building independent apps under <span className="font-medium text-foreground">xdNOT-Labs</span>.
+          </p>
+        </Reveal>
+
         <Reveal delay={240} className="mt-10 flex flex-col gap-3 sm:flex-row">
           <LinkButton href="#projects" size="lg">
             View my work

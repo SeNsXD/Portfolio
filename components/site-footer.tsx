@@ -1,10 +1,12 @@
 import { site } from '@/lib/site'
+import { MessageCircle } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon, XIcon } from './social-icons'
 
 const socials = [
   { label: 'GitHub', href: site.socials.github, icon: GitHubIcon },
   { label: 'LinkedIn', href: site.socials.linkedin, icon: LinkedInIcon },
   { label: 'X / Twitter', href: site.socials.x, icon: XIcon },
+  { label: 'Discord', href: site.socials.discord, icon: MessageCircle },
 ]
 
 export function SiteFooter() {

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Download } from 'lucide-react'
+import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
 import type { Project } from '@/lib/projects'
 import { HeroBackground } from '../hero-background'
 import { LinkButton } from '../link-button'
@@ -10,6 +10,8 @@ import { GitHubIcon } from '../social-icons'
 import { Tag, TagList } from '../tag'
 
 export function CaseStudyHero({ project }: { project: Project }) {
+  const downloadUrl = project.downloadUrl ?? project.apkUrl
+  const downloadLabel = project.apkUrl ? 'Download APK' : 'Download'
   return (
     <section aria-labelledby="case-title" className="relative isolate overflow-hidden pt-28 sm:pt-36">
       <HeroBackground accent={project.accent} />
@@ -34,7 +36,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
                   width={64}
                   height={64}
                   priority
-                  className="size-16 rounded-2xl border border-white/10 shadow-[0_12px_40px_-12px_var(--project-accent)]"
+                  className="size-16 rounded-2xl border border-white/10 object-contain p-1 shadow-[0_12px_40px_-12px_var(--project-accent)]"
                   style={{ ['--project-accent' as string]: project.accent }}
                 />
               ) : project.slug !== 'recall' ? (
@@ -77,10 +79,16 @@ export function CaseStudyHero({ project }: { project: Project }) {
                 ● {project.status}
               </span>
             )}
-            {project.apkUrl && (
-              <LinkButton href={project.apkUrl} target="_blank" rel="noopener noreferrer" size="lg">
+            {downloadUrl && (
+              <LinkButton href={downloadUrl} target="_blank" rel="noopener noreferrer" size="lg" variant="secondary">
                 <Download className="size-4" aria-hidden="true" />
-                Download APK
+                {downloadLabel}
+              </LinkButton>
+            )}
+            {project.storeUrl && (
+              <LinkButton href={project.storeUrl} target="_blank" rel="noopener noreferrer" size="lg" variant="secondary">
+                <ExternalLink className="size-4" aria-hidden="true" />
+                Microsoft Store
               </LinkButton>
             )}
           </Reveal>

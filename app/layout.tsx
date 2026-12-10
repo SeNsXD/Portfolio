@@ -13,19 +13,19 @@ export const metadata: Metadata = {
     template: '%s | Rishabh Kumar',
   },
   description:
-    'Portfolio of Rishabh Kumar, a product-focused builder designing and shipping useful Android and Windows apps, including GymBros, Recall and Swift Tab.',
+    'Portfolio of Rishabh Kumar, building independent Android and Windows apps under xdNOT-Labs, including Recall, Vzon Launcher and Swift Tab.',
   authors: [{ name: 'Rishabh Kumar' }],
-  keywords: ['Rishabh Kumar', 'Android Apps', 'Windows Apps', 'Product Builder', 'Product Design', 'Portfolio'],
+  keywords: ['Rishabh Kumar', 'xdNOT-Labs', 'Android Apps', 'Windows Apps', 'Product Builder', 'Product Design', 'Portfolio'],
   openGraph: {
     title: 'Rishabh Kumar | Product Builder',
-    description: 'I design and ship polished Android and Windows apps, built with AI-assisted development.',
+    description: 'I design and ship polished Android and Windows apps under xdNOT-Labs.',
     type: 'website',
     siteName: 'Rishabh Kumar',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Rishabh Kumar | Product Builder',
-    description: 'I design and ship polished Android and Windows apps, built with AI-assisted development.',
+    description: 'I design and ship polished Android and Windows apps under xdNOT-Labs.',
   },
   icons: {
     icon: [

@@ -30,7 +30,7 @@ export function ProjectsSection() {
                       alt=""
                       width={40}
                       height={40}
-                      className="size-10 rounded-[22%] border border-white/10 object-cover"
+                      className="size-10 rounded-[22%] border border-white/10 object-contain p-1"
                     />
                   ) : (
                     <span
