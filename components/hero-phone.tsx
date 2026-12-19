@@ -12,7 +12,7 @@ const widgets = [
   {
     name: 'GymBros',
     tagline: 'Fitness and workout tracking',
-    icon: '/projects/gymbros/gymbros-app-icon.png',
+    icon: '/projects/gymbros/icon.webp',
     bg: 'linear-gradient(135deg, oklch(0.66 0.17 255), oklch(0.86 0.17 150))',
     fg: 'oklch(0.17 0.05 255)',
     delay: 260,

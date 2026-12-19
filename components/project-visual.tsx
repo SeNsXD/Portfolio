@@ -40,26 +40,7 @@ export function ProjectVisual({
       />
       <div className="relative w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
         {project.visual === 'dual-phone' && framed.length >= 2 && (
-          project.slug === 'gymbros' && framed.length >= 4 ? (
-            <div className="relative mx-auto flex min-h-[420px] w-full max-w-[920px] items-center justify-center sm:min-h-[620px]">
-              <FramedShot
-                shot={framed[1]}
-                sizes="(min-width: 1024px) 330px, 38vw"
-                className="absolute left-[4%] w-[38%] max-w-[330px] -rotate-6 opacity-80 shadow-2xl shadow-black/60 sm:left-[8%]"
-              />
-              <FramedShot
-                shot={framed[3]}
-                sizes="(min-width: 1024px) 330px, 38vw"
-                className="absolute right-[4%] w-[38%] max-w-[330px] rotate-6 opacity-80 shadow-2xl shadow-black/60 sm:right-[8%]"
-              />
-              <FramedShot
-                shot={framed[0]}
-                priority={priority}
-                sizes="(min-width: 1024px) 430px, 52vw"
-                className="relative z-10 w-[52%] max-w-[430px] shadow-2xl shadow-black/70"
-              />
-            </div>
-          ) : (
+          (
             <div className="flex items-center justify-center gap-3 sm:gap-5">
               <FramedShot
                 shot={framed[0]}

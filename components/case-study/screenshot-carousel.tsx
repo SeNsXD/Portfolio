@@ -6,7 +6,11 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import type { Screenshot } from '@/lib/projects'
 import { cn } from '@/lib/utils'
 
-const aspectClass = (shot: Screenshot) => (shot.kind === 'card' ? 'aspect-square' : 'aspect-[4/5]')
+const aspectClass = (shot: Screenshot) => {
+  if (shot.kind === 'card') return 'aspect-square'
+  if (shot.kind === 'mockup') return 'aspect-[1052/2032]'
+  return 'aspect-[4/5]'
+}
 
 export function ScreenshotCarousel({ shots, projectName }: { shots: Screenshot[]; projectName: string }) {
   const trackRef = useRef<HTMLUListElement>(null)

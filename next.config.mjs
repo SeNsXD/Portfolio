@@ -7,6 +7,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/projects/where-my-money-went',
+        destination: '/projects/fareshare',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

@@ -9,7 +9,7 @@ import { ScreenshotCarousel } from './screenshot-carousel'
 export function ScreenshotGallery({ project }: { project: Project }) {
   const phones = project.screenshots.filter((s) => s.kind === 'phone')
   const desktops = project.screenshots.filter((s) => s.kind === 'desktop')
-  const framed = project.screenshots.filter((s) => s.kind === 'framed')
+  const framed = project.screenshots.filter((s) => s.kind === 'framed' || s.kind === 'mockup')
   const cards = project.screenshots.filter((s) => s.kind === 'card')
 
   return (

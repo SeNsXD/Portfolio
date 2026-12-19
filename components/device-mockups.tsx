@@ -6,15 +6,13 @@ type MockupProps = {
   alt: string
   className?: string
   priority?: boolean
-  scroll?: boolean
-  scrollDelay?: string
 }
 
-export function PhoneMockup({ src, alt, className, priority, scroll = false, scrollDelay = '0s' }: MockupProps) {
+export function PhoneMockup({ src, alt, className, priority }: MockupProps) {
   return (
     <div
       className={cn(
-        'gymbros-phone relative aspect-[9/19.5] rounded-[2.25rem] border border-white/10 bg-[#08090d] p-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.88),0_0_0_1px_rgba(255,255,255,0.05)_inset]',
+        'relative aspect-[9/19.5] rounded-[2.25rem] border border-white/10 bg-[#08090d] p-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.88),0_0_0_1px_rgba(255,255,255,0.05)_inset]',
         className,
       )}
     >
@@ -24,8 +22,7 @@ export function PhoneMockup({ src, alt, className, priority, scroll = false, scr
           alt={alt}
           fill
           sizes="(min-width: 1024px) 300px, 58vw"
-          className={cn('object-cover', scroll && 'gymbros-screen-scroll')}
-          style={scroll ? { animationDelay: scrollDelay } : undefined}
+          className="object-cover"
           priority={priority}
         />
         <div
