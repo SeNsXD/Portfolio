@@ -98,11 +98,11 @@ export const projects: Project[] = [
     subtitle: 'Windows 11 Taskbar Companion',
     version: '0.4.0',
     description:
-      'A Windows 11 app that docks a compact pill to the taskbar, bringing media controls, earbud battery, weather, clipboard history and a file shelf one glance away.',
-    accent: 'oklch(0.78 0.13 225)',
-    accent2: 'oklch(0.62 0.2 275)',
+      'A Windows 11 taskbar companion for media, weather, Bluetooth and audio controls, clipboard history, notes, files and activity insights.',
+    accent: 'oklch(0.79 0.12 340)',
+    accent2: 'oklch(0.66 0.14 15)',
     platforms: ['Windows 11'],
-    features: ['Media Controls', 'Earbuds Battery', 'Weather', 'Clipboard', 'Shelf', 'Control Center'],
+    features: ['Media Controls', 'Bluetooth Battery', 'Weather', 'Clipboard', 'Shelf', 'Notes', 'Audio Devices', 'Digital Wellbeing'],
     tech: [],
     githubUrl: 'https://github.com/SeNsXD/Swift-Tab',
     downloadUrl: 'https://github.com/SeNsXD/Swift-Tab/releases/latest',
@@ -111,9 +111,9 @@ export const projects: Project[] = [
     visual: 'product-image',
     heroImage: {
       src: '/projects/swift-tab/swift-tab-hero.png',
-      alt: 'Swift Tab on Windows 11: the Control Center, media card, weather card, file shelf and clipboard history, all docked to the taskbar',
-      width: 2374,
-      height: 1244,
+      alt: 'Swift Tab dashboard, media controls and weather in a dark plum Windows taskbar theme',
+      width: 1920,
+      height: 1080,
     },
     cardImage: {
       src: '/projects/swift-tab/swift-tab-card.png',

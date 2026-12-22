@@ -3,57 +3,92 @@ import type { Project } from '@/lib/projects'
 import { Reveal } from '../reveal'
 import { CaseSection } from './case-section'
 
+type StoryImage = { name: string; alt: string; width: number; height: number }
 type Story = {
   eyebrow: string
   title: string
   details: { title: string; text: string }[]
-  image: { src: string; alt: string; width: number; height: number }
+  images: StoryImage[]
 }
 
 const stories: Story[] = [
   {
-    eyebrow: 'Media',
-    title: 'Media controls, right in your taskbar.',
+    eyebrow: 'Home',
+    title: 'A quick view of your day.',
     details: [
-      { title: 'Now playing in the pill', text: 'The track and artist sit in the pill with previous, pause and next within reach, so you can skip a song without leaving what you are doing.' },
-      { title: 'A full media card', text: 'Open the card for the artwork, a seek bar with elapsed and total time, shuffle and repeat, and a pin button. Chips show the media player and the connected earbuds.' },
+      { title: 'A compact dashboard', text: 'See the weather, media listening and screen time from one taskbar companion. Open a card to explore the details.' },
     ],
-    image: { src: '/projects/swift-tab/swift-tab-media.png', alt: 'Swift Tab media card with album art, seek bar and playback controls above the taskbar pill', width: 560, height: 710 },
+    images: [
+      { name: 'home', alt: 'Swift Tab dashboard with weather, media tracker and screen time cards', width: 525, height: 675 },
+    ],
   },
   {
-    eyebrow: 'Earbuds & Weather',
-    title: 'Battery and weather, always in the corner.',
+    eyebrow: 'Media',
+    title: 'Playback and listening history.',
     details: [
-      { title: 'Earbuds battery', text: 'Connected earbuds and headphones show their battery level next to the temperature, so you can check it at a glance.' },
-      { title: 'Weather now and next', text: 'Open the weather card for the city, current conditions and temperature, then the hours coming up next.' },
+      { title: 'Control the current track', text: 'Use the media card to pause, skip or seek. The taskbar pill keeps the current track within reach.' },
+      { title: 'Media tracker', text: 'Review listening time, your most-played artists and tracks, and listening breakdowns.' },
     ],
-    image: { src: '/projects/swift-tab/swift-tab-weather.png', alt: 'Swift Tab weather card showing Paris at 22 degrees with an hourly forecast, above the corner pill with temperature and earbuds battery', width: 640, height: 710 },
+    images: [
+      { name: 'media', alt: 'Swift Tab media player with playback controls and volume', width: 618, height: 552 },
+      { name: 'media-tracker', alt: 'Swift Tab media tracker showing listening time and top tracks', width: 528, height: 848 },
+    ],
+  },
+  {
+    eyebrow: 'Weather & Bluetooth',
+    title: 'Weather and device status at a glance.',
+    details: [
+      { title: 'Forecasts', text: 'Check current conditions and switch between hourly and daily forecasts.' },
+      { title: 'Bluetooth battery', text: 'See battery levels for connected devices and manage their connections.' },
+    ],
+    images: [
+      { name: 'weather', alt: 'Swift Tab weather forecast with daily temperatures', width: 503, height: 627 },
+      { name: 'bluetooth', alt: 'Swift Tab Bluetooth battery panel with connected devices', width: 510, height: 522 },
+    ],
   },
   {
     eyebrow: 'Shelf',
-    title: 'A shelf for your files. Drop now. Drag later.',
+    title: 'Keep files close by.',
     details: [
-      { title: 'Hold files on the pill', text: 'Drop a file onto the pill to park it on the shelf, then drag it out into any app or folder when you are ready.' },
-      { title: 'Quick actions', text: 'Share, copy text, shrink or zip what is on the shelf, and clear it when you are done.' },
+      { title: 'A place for files', text: 'Park files on the shelf for quick access and use the available actions when you need them.' },
     ],
-    image: { src: '/projects/swift-tab/swift-tab-shelf.png', alt: 'Swift Tab shelf holding a PDF and a screenshot with Share, Copy text, Shrink and Zip actions', width: 640, height: 430 },
+    images: [
+      { name: 'shelf', alt: 'Swift Tab shelf with sample file previews', width: 552, height: 618 },
+    ],
   },
   {
-    eyebrow: 'Clipboard',
-    title: 'Clipboard history for text, links and images.',
+    eyebrow: 'Clipboard & Notes',
+    title: 'Save what you copy and jot down ideas.',
     details: [
-      { title: 'Everything you copied', text: 'Copied text, links and images are kept in a clipboard stash, so the thing you copied a minute ago is still one click away.' },
+      { title: 'Clipboard history', text: 'Browse copied items by type and return to a recent text snippet, link or image.' },
+      { title: 'Quick notes', text: 'Write and format notes directly in the panel, then copy or share them.' },
     ],
-    image: { src: '/projects/swift-tab/swift-tab-clipboard.png', alt: 'Swift Tab clipboard history with a text snippet, a link and an image', width: 640, height: 430 },
+    images: [
+      { name: 'clipboard', alt: 'Swift Tab clipboard history with sample text entries', width: 582, height: 603 },
+      { name: 'notes', alt: 'Swift Tab note editor with formatting and sharing actions', width: 598, height: 492 },
+    ],
   },
   {
-    eyebrow: 'Control Center',
-    title: 'Make it yours. Toggle only what you need.',
+    eyebrow: 'Audio',
+    title: 'Manage sound input and output.',
     details: [
-      { title: 'A switch for every module', text: 'Media, Earbuds, Weather, Clipboard and Shelf each have their own toggle, so the pill only shows the activities you want.' },
-      { title: 'Appearance and behavior', text: 'The Control Center also holds Appearance and Behavior settings, plus a page for each activity.' },
+      { title: 'Choose a device', text: 'Switch between available speakers, headphones and microphones.' },
+      { title: 'Adjust levels', text: 'Change output volume or microphone level from the corresponding panel.' },
     ],
-    image: { src: '/projects/swift-tab/swift-tab-control-center.png', alt: 'Swift Tab Control Center with toggles for the Media, Earbuds, Weather, Clipboard and Shelf modules', width: 1046, height: 710 },
+    images: [
+      { name: 'audio-output', alt: 'Swift Tab audio output device and volume controls', width: 542, height: 532 },
+      { name: 'audio-input', alt: 'Swift Tab audio input devices and microphone level', width: 500, height: 568 },
+    ],
+  },
+  {
+    eyebrow: 'Digital wellbeing',
+    title: 'Understand your screen time.',
+    details: [
+      { title: 'Daily activity', text: 'See time spent on the PC and a breakdown of the apps used most.' },
+    ],
+    images: [
+      { name: 'digital-wellbeing', alt: 'Swift Tab digital wellbeing panel with screen time and app usage', width: 522, height: 678 },
+    ],
   },
 ]
 
@@ -74,14 +109,19 @@ export function SwiftTabStory({ project }: { project: Project }) {
               </div>
             </Reveal>
             <Reveal className="rounded-[2rem] border border-border bg-card/50 p-4 sm:p-8">
-              <Image
-                src={story.image.src}
-                alt={story.image.alt}
-                width={story.image.width}
-                height={story.image.height}
-                sizes="(min-width: 1024px) 520px, 90vw"
-                className="mx-auto h-auto w-full max-w-[560px] object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.5)]"
-              />
+              <div className={story.images.length > 1 ? 'grid grid-cols-2 items-center gap-3 sm:gap-5' : ''}>
+                {story.images.map((image) => (
+                  <Image
+                    key={image.name}
+                    src={'/projects/swift-tab/swift-tab-' + image.name + '.webp'}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes={story.images.length > 1 ? '(min-width: 1024px) 260px, 42vw' : '(min-width: 1024px) 520px, 90vw'}
+                    className="mx-auto h-auto w-full rounded-xl object-contain drop-shadow-[0_16px_35px_rgba(0,0,0,0.35)]"
+                  />
+                ))}
+              </div>
             </Reveal>
           </div>
         </CaseSection>
@@ -96,7 +136,7 @@ export function SwiftTabFinal({ project }: { project: Project }) {
       <Reveal>
         <p className="text-2xl font-medium" style={{ color: project.accent }}>Swift Tab keeps it in the taskbar.</p>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          Media, earbud battery, weather, clipboard history and a file shelf, in one compact pill that shows only what you turn on.
+          Media, weather, files, notes, audio controls and activity insights stay close at hand.
         </p>
       </Reveal>
     </CaseSection>
